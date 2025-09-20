@@ -1,0 +1,15 @@
+
+// File: contracts/EduCredit.sol
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
+import "@openzeppelin/contracts/access/Ownable.sol";
+
+contract EduCredit is ERC20, Ownable {
+    constructor() ERC20("EduCredit", "EDC") Ownable(msg.sender) {}
+
+    function mintCredits(address student, uint256 amount) external onlyOwner {
+        _mint(student, amount);
+    }
+}
